@@ -7,23 +7,13 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Validation\ValidationException;
 
-/**
- * A customer's rating of a purchased service line.
- *
- * Soft deletion is how an admin hides an inappropriate review: the row
- * (and its history) stays in the database but is excluded from normal queries.
- */
+
 class Review extends Model
 {
     use SoftDeletes;
 
     protected $fillable = ['order_item_id', 'customer_id', 'service_id', 'rating', 'comment'];
 
-    /**
-     * Business rule enforced on the backend for every way a review can be created:
-     * a review is only valid for the customer who bought the service line, for that
-     * same service, and only after the line has been completed.
-     */
     protected static function booted(): void
     {
         static::saving(function (Review $review) {

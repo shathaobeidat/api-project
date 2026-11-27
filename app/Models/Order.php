@@ -84,13 +84,8 @@ class Order extends Model
         return $this->hasMany(FinancialTransaction::class);
     }
 
-    // ---- Helpers ------------------------------------------------------------
-
-    /**
-     * Overall fulfillment of a checkout = the least advanced stage among its
-     * vendor suborders (a checkout is only "completed" when every vendor is done).
-     * Returns null when the checkout has not been paid yet.
-     */
+   
+     
     public function overallFulfillmentStatus(): ?string
     {
         if ($this->type === self::TYPE_VENDOR) {

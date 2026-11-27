@@ -9,10 +9,7 @@ use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 
-/**
- * Customer, vendor and admin accounts. A vendor's business profile and
- * approval status are stored on the same row (there is no vendors table).
- */
+
 class User extends Authenticatable
 {
     use HasFactory, Notifiable, SoftDeletes;
@@ -21,10 +18,7 @@ class User extends Authenticatable
     public const ROLE_VENDOR = 'vendor';
     public const ROLE_ADMIN = 'admin';
 
-    /**
-     * role, is_active and vendor_approval_status are deliberately NOT fillable:
-     * they are only ever changed by explicit admin actions, never by mass assignment.
-     */
+   
     protected $fillable = [
         'name',
         'email',
@@ -66,7 +60,7 @@ class User extends Authenticatable
         return $this->role === self::ROLE_CUSTOMER;
     }
 
-    // ---- Scopes -------------------------------------------------------------
+   
 
     public function scopeCustomers(Builder $query): Builder
     {
@@ -78,27 +72,24 @@ class User extends Authenticatable
         return $query->where('role', self::ROLE_VENDOR);
     }
 
-    // ---- Relationships ------------------------------------------------------
-
-    /** Services published by this vendor. */
+   
     public function services(): HasMany
     {
         return $this->hasMany(Service::class, 'vendor_id');
     }
 
-    /** Orders placed by this customer (checkouts and their vendor suborders). */
     public function customerOrders(): HasMany
     {
         return $this->hasMany(Order::class, 'customer_id');
     }
 
-    /** Main checkouts placed by this customer. */
+
     public function checkouts(): HasMany
     {
         return $this->customerOrders()->where('type', Order::TYPE_CHECKOUT);
     }
 
-    /** Vendor suborders this vendor must fulfil. */
+ 
     public function vendorOrders(): HasMany
     {
         return $this->hasMany(Order::class, 'vendor_id');
