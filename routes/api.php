@@ -8,6 +8,7 @@ use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\CategoryController;
 use App\Http\Controllers\Admin\OrderController;
 use App\Http\Controllers\Admin\EventTypeController;
+use App\Http\Controllers\Admin\ProfileController;
 use App\Http\Controllers\Admin\ReviewController;
 
 Route::prefix('admin')->group(function () {
@@ -51,4 +52,7 @@ Route::delete('reviews/{review}', [ReviewController::class, 'destroy']);
 Route::patch('reviews/{review}/restore', [ReviewController::class, 'restore'])
     ->withTrashed();
     });
+
+    Route::put('profile', [ProfileController::class, 'update']);
+Route::put('profile/password', [ProfileController::class, 'updatePassword']);
 });
