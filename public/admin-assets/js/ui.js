@@ -145,7 +145,7 @@ const NAV = [
       { key: 'orders', text: 'Orders', href: '/admin/orders' },
     ],
   },
-  { label: 'Money', items: [{ key: 'finance', text: 'Finance', href: '/admin/finance' }] },
+
   { label: 'Community', items: [{ key: 'reviews', text: 'Reviews', href: '/admin/reviews' }] },
 ];
 
